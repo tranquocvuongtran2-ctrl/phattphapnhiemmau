@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chia Sẻ Phật Pháp - Kinh Điển, Chú Đại Bi, Lăng Nghiêm & Tin Tức Chùa Đại Bi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================================
+           BẢNG MÀU & CẤU HÌNH CHUNG (DỄ CHỈNH SỬA)
+           ========================================================= */
+        :root {
+            --bg-cream: #F8F4EC;
+            --bg-card: #FFFFFF;
+            --bg-soft: #FBF7F0;
+            --primary-brown: #4E2E17;
+            --primary-brown-light: #6E4323;
+            --primary-gold: #B8860B;
+            --accent-gold: #D4AF37;
+            --soft-gold: #F3E8CE;
+            --text-main: #2A211A;
+            --text-muted: #5C4D40;
+            --border-light: #E5DACA;
+            --shadow: 0 6px 24px rgba(78, 46, 23, 0.08);
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-main);
+            line-height: 1.72;
+        }
+
+        /* =========================================================
+           THANH ĐIỀU HƯỚNG (HEADER KHỔ NGANG)
+           ========================================================= */
+        header {
+            background: linear-gradient(135deg, #3E220F 0%, #6A4121 100%);
+            color: #FFFDF8;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .container-wide {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #F9E7B9;
+            font-family: 'Lora', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .brand svg {
+            width: 32px;
+            height: 32px;
+            fill: #F9E7B9;
+            flex-shrink: 0;
+        }
+
+        .brand small {
+            display: block;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 400;
+            color: #E3CFA1;
+            letter-spacing: 0.5px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #F5ECD7;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent-gold);
+        }
+
+        .btn-gold {
+            background: var(--accent-gold);
+            color: #361E0C;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 99px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-gold:hover {
+            background: #E8C55A;
+            transform: translateY(-1px);
+        }
+
+        /* =========================================================
+           HERO BANNER KHỔ NGANG (VIDEO + DANH SÁCH + TRÍCH DẪN)
+           ========================================================= */
+        .hero-section {
+            padding: 28px 0 18px;
+        }
+
+        .hero-quote-strip {
+            background: var(--soft-gold);
+            border: 1px solid #DECAA0;
+            border-left: 5px solid var(--primary-gold);
+            border-radius: 12px;
+            padding: 12px 20px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-quote-strip p {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            font-size: 1.02rem;
+            color: var(--primary-brown);
+        }
+
+        .hero-quote-strip span {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.85fr 1fr;
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .video-main-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video-frame-wrap {
+            position: relative;
+            padding-bottom: 52%;
+            height: 0;
+            background: #1B120C;
+        }
+
+        .video-frame-wrap iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .video-main-info {
+            padding: 18px 24px;
+            flex-grow: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .video-main-info h1 {
+            font-family: 'Lora', serif;
+            font-size: 1.45rem;
+            color: var(--primary-brown);
+            margin-bottom: 6px;
+        }
+
+        .video-main-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .playlist-panel {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .playlist-panel h2 {
+            font-family: 'Lora', serif;
+            font-size: 1.2rem;
+            color: var(--primary-brown);
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--soft-gold);
+            margin-bottom: 4px;
+        }
+
+        .playlist-item {
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: var(--bg-soft);
+            border: 1px solid var(--border-light);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .playlist-item:hover,
+        .playlist-item.active {
+            background: var(--soft-gold);
+            border-color: var(--primary-gold);
+        }
+
+        .playlist-item strong {
+            display: block;
+            font-size: 0.96rem;
+            color: var(--primary-brown);
+            margin-bottom: 2px;
+        }
+
+        .playlist-item span {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* =========================================================
+           SECTION CHUNG
+           ========================================================= */
+        .page-section {
+            padding: 40px 0 12px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border-light);
+        }
+
+        .section-heading h2 {
+            font-family: 'Lora', serif;
+            font-size: 1.85rem;
+            color: var(--primary-brown);
+        }
+
+        .section-heading p {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+            max-width: 720px;
+        }
+
+        /* =========================================================
+           KHU VỰC KINH & CHÚ (KHỔ NGANG 2 CỘT: MENU TRÁI + NỘI DUNG PHẢI)
+           ========================================================= */
+        .scripture-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .scripture-sidebar {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 18px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+            position: sticky;
+            top: 90px;
+        }
+
+        .scripture-sidebar h3 {
+            font-family: 'Lora', serif;
+            color: var(--primary-brown);
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .tab-btn {
+            width: 100%;
+            text-align: left;
+            background: var(--bg-soft);
+            border: 1px solid var(--border-light);
+            color: var(--primary-brown);
+            padding: 12px 14px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .tab-btn strong {
+            display: block;
+            font-size: 0.96rem;
+        }
+
+        .tab-btn small {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--primary-gold);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-brown);
+            color: #FFFDF8;
+            border-color: var(--primary-brown);
+        }
+
+        .tab-btn.active small {
+            color: #EBD8B0;
+        }
+
+        .scripture-main {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 28px 34px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+        }
+
+        .scripture-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .scripture-toolbar h3 {
+            font-family: 'Lora', serif;
+            font-size: 1.55rem;
+            color: var(--primary-brown);
+        }
+
+        .toolbar-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 15px;
+            border-radius: 8px;
+            border: 1px solid var(--primary-gold);
+            background: var(--soft-gold);
+            color: var(--primary-brown);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-action:hover {
+            background: var(--primary-gold);
+            color: #FFFFFF;
+        }
+
+        .btn-action.stop {
+            background: #FDECEA;
+            border-color: #C0392B;
+            color: #922B21;
+        }
+
+        .scripture-panel {
+            display: none;
+            font-family: 'Lora', serif;
+            font-size: 1.08rem;
+            line-height: 1.95;
+        }
+
+        .scripture-panel.active {
+            display: block;
+        }
+
+        .note-box {
+            background: var(--soft-gold);
+            padding: 14px 18px;
+            border-left: 4px solid var(--primary-gold);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.94rem;
+            color: var(--text-main);
+            margin-bottom: 20px;
+        }
+
+        .mantra-grid-wide {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px 22px;
+            padding: 20px 24px;
+            background: var(--bg-soft);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            margin: 16px 0 22px;
+        }
+
+        .mantra-grid-wide div {
+            padding: 3px 0;
+            border-bottom: 1px dashed #E6DAC6;
+        }
+
+        .two-col-text {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 16px;
+        }
+
+        .sub-box {
+            background: var(--bg-soft);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 18px 20px;
+        }
+
+        .sub-box h4 {
+            color: var(--primary-brown);
+            font-size: 1.08rem;
+            margin-bottom: 8px;
+        }
+
+        /* =========================================================
+           LƯỚI THẺ KHỔ NGANG (TIỂU SỬ CHI TIẾT & TIN TỨC)
+           ========================================================= */
+        .wide-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(78, 46, 23, 0.12);
+        }
+
+        .badge {
+            display: inline-block;
+            align-self: flex-start;
+            background: var(--soft-gold);
+            color: var(--primary-brown);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 99px;
+        }
+
+        .card h3 {
+            font-family: 'Lora', serif;
+            font-size: 1.28rem;
+            color: var(--primary-brown);
+        }
+
+        .bio-detail {
+            font-size: 0.94rem;
+            color: var(--text-muted);
+            line-height: 1.72;
+        }
+
+        .bio-detail p {
+            margin-bottom: 10px;
+        }
+
+        .bio-detail p:last-child {
+            margin-bottom: 0;
+        }
+
+        .card-highlights {
+            font-size: 0.88rem;
+            background: var(--bg-soft);
+            padding: 11px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+            color: var(--text-main);
+            margin-top: auto;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            color: #827162;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        /* =========================================================
+           MODAL ĐĂNG BÀI MỚI
+           ========================================================= */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--bg-card);
+            width: 100%;
+            max-width: 560px;
+            border-radius: var(--radius);
+            padding: 28px;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+        }
+
+        .modal-box h3 {
+            font-family: 'Lora', serif;
+            color: var(--primary-brown);
+            margin-bottom: 14px;
+            font-size: 1.35rem;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-brown);
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        /* =========================================================
+           FOOTER
+           ========================================================= */
+        footer {
+            background: #3A200E;
+            color: #EDE1CC;
+            padding: 36px 0;
+            margin-top: 56px;
+            text-align: center;
+        }
+
+        footer strong {
+            font-family: 'Lora', serif;
+            font-size: 1.15rem;
+            color: #F8E5B8;
+        }
+
+        footer p + p {
+            margin-top: 8px;
+            color: #C7B299;
+            font-size: 0.92rem;
+        }
+
+        /* =========================================================
+           RESPONSIVE (MÁY TÍNH BẢNG & ĐIỆN THOẠI)
+           ========================================================= */
+        @media (max-width: 1100px) {
+            .hero-grid,
+            .scripture-layout {
+                grid-template-columns: 1fr;
+            }
+            .scripture-sidebar {
+                position: static;
+            }
+            .mantra-grid-wide {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .wide-cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 680px) {
+            .container-wide {
+                padding: 0 16px;
+            }
+            .mantra-grid-wide,
+            .wide-cards-grid,
+            .two-col-text {
+                grid-template-columns: 1fr;
+            }
+            .scripture-main {
+                padding: 20px;
+            }
+        }
+
+        /* =========================================================
+           CHẾ ĐỘ IN ẤN (SẠCH ĐẸP, ĐEN TRẮNG, TIẾT KIỆM GIẤY)
+           ========================================================= */
+        @media print {
+            header,
+            .hero-section,
+            .scripture-sidebar,
+            .toolbar-actions,
+            #tieu-su,
+            #tin-tuc,
+            footer,
+            .modal-overlay,
+            .section-heading {
+                display: none !important;
+            }
+            body {
+                background: #FFFFFF;
+                color: #000000;
+                line-height: 1.6;
+            }
+            .scripture-layout {
+                display: block;
+            }
+            .scripture-main {
+                border: none;
+                box-shadow: none;
+                padding: 0;
+            }
+            .mantra-grid-wide {
+                grid-template-columns: repeat(3, 1fr);
+                background: #FFFFFF;
+                border: 1px solid #CCC;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================
+         1. HEADER / THANH MENU (SỬA TÊN TRANG TẠI ĐÂY)
+         ===================================================== -->
+    <header>
+        <div class="container-wide">
+            <div class="nav-bar">
+                <a href="#" class="brand">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C9.5 6 7 8.5 7 12c0 2.8 2.2 5 5 5s5-2.2 5-5c0-3.5-2.5-6-5-10zm-7.5 8.5C3.5 13 4.5 16.5 7.5 18c-.5-2.5-.5-5-.5-7.5-.8 0-1.7 0-2.5 0zm15 0c-.8 0-1.7 0-2.5 0 0 2.5 0 5-.5 7.5 3-1.5 4-5 3-7.5zM12 18c-3.5 0-6.5 1-8 2.5C6.2 21.5 9 22 12 22s5.8-.5 8-1.5C18.5 19 15.5 18 12 18z"/></svg>
+                    <span>
+                        Góc Chia Sẻ Phật Pháp
+                        <small>Chùa Đại Bi · Kinh Điển, Chú Nguyện &amp; Gương Hạnh</small>
+                    </span>
+                </a>
+                <nav>
+                    <a href="#video-hub">Video Pháp Thoại</a>
+                    <a href="#kinh-chu">Kinh &amp; Chú</a>
+                    <a href="#tieu-su">Các Vị Sư Đắc Đạo</a>
+                    <a href="#tin-tuc">Tin Tức Chùa Đại Bi</a>
+                    <button class="btn-gold" onclick="openModal()">+ Đăng Bài Mới</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================
+         2. KHỐI ĐẦU TRANG KHỔ NGANG (VIDEO + DANH SÁCH CHỌN NHANH)
+         ===================================================== -->
+    <section id="video-hub" class="hero-section">
+        <div class="container-wide">
+            <div class="hero-quote-strip">
+                <p>“Tâm bình thế giới bình — Một niệm từ bi soi sáng vạn nẻo đường đời.”</p>
+                <span>Chào mừng quý Phật tử ghé thăm &amp; cùng tu học</span>
+            </div>
+
+            <div class="hero-grid">
+                <div class="video-main-card">
+                    <div class="video-frame-wrap">
+                        <!-- DÙNG youtube-nocookie.com + referrerpolicy ĐỂ TRÁNH LỖI 153 KHI CHẠY TRÊN WEB / GITHUB PAGES -->
+                        <iframe id="mainVideo" src="https://www.youtube-nocookie.com/embed/oWMgHZQcRGI" title="Video Phật Pháp" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-main-info">
+                        <div style="flex:1;min-width:240px;">
+                            <h1 id="videoTitle">Tụng Chú Đại Bi (Có phụ đề tiếng Việt)</h1>
+                            <p id="videoDesc">Lắng nghe âm thanh thanh tịnh, trì tụng 84 câu Chú Đại Bi phát khởi tâm từ bi.</p>
+                        </div>
+                        <a id="ytDirectLink" href="https://youtu.be/oWMgHZQcRGI" target="_blank" rel="noopener" class="btn-action">▶ Mở trên YouTube</a>
+                    </div>
+                </div>
+
+                <div class="playlist-panel">
+                    <h2>Danh Sách Video Nổi Bật</h2>
+                    <div class="playlist-item active" onclick="changeVideo(this, 'oWMgHZQcRGI', 'Tụng Chú Đại Bi (Có phụ đề tiếng Việt)', 'Lắng nghe âm thanh thanh tịnh, trì tụng 84 câu Chú Đại Bi phát khởi tâm từ bi.')">
+                        <strong>1. Tụng Chú Đại Bi (84 câu)</strong>
+                        <span>Chú nguyện · Âm thanh thanh tịnh</span>
+                    </div>
+                    <div class="playlist-item" onclick="changeVideo(this, 'Sk0Re5Wa-QI', 'Chú Lăng Nghiêm - Đệ Nhất Thần Chú', 'Tìm hiểu ý nghĩa và lắng nghe nhịp tụng trang nghiêm của Chú Lăng Nghiêm.')">
+                        <strong>2. Chú Lăng Nghiêm</strong>
+                        <span>Kinh điển · Hộ trì đạo tràng</span>
+                    </div>
+                    <div class="playlist-item" onclick="changeVideo(this, 'nJzd0P_awac', 'Văn Sám Hối Tối Hàng Ngày', 'Bài sám hối giúp lắng dịu tâm tư, buông xả phiền não mỗi ngày.')">
+                        <strong>3. Văn Sám Hối Tối</strong>
+                        <span>Sám hối · Bình an nội tâm</span>
+                    </div>
+                    <div class="playlist-item" onclick="changeVideo(this, 'jNQXAC9IVRw', 'Hoạt Động &amp; Lễ Hội Chùa Đại Bi', 'Cập nhật hình ảnh sinh hoạt đạo tràng và các khóa tu mới nhất.')">
+                        <strong>4. Tin Tức Chùa Đại Bi</strong>
+                        <span>Phật sự · Đạo tràng địa phương</span>
+                    </div>
+                    <div class="playlist-item" onclick="changeVideo(this, 'noyikSd6Uqo', 'Gương Hạnh Lão Hòa Thượng Hải Hiền', 'Tóm lược cuộc đời 112 năm tu hành giản dị, chuyên nhất niệm Phật.')">
+                        <strong>5. Gương Hạnh Cao Tăng</strong>
+                        <span>Tiểu sử · Noi gương tu tập</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         3. KHO KINH ĐIỂN & CHÚ NGUYỆN (KHỔ NGANG 2 CỘT)
+         ===================================================== -->
+    <section id="kinh-chu" class="page-section">
+        <div class="container-wide">
+            <div class="section-heading">
+                <div>
+                    <h2>Kho Kinh Điển &amp; Chú Nguyện</h2>
+                    <p>Tụ hợp đầy đủ Chú Đại Bi, Chú Lăng Nghiêm, Văn Sám Hối và Văn Hồi Hướng trong một khu vực duy nhất — có sẵn nút nghe đọc tự động và nút in sạch đẹp.</p>
+                </div>
+            </div>
+
+            <div class="scripture-layout">
+                <!-- Cột trái: Menu chọn bài kinh -->
+                <aside class="scripture-sidebar">
+                    <h3>Chọn Bài Kinh / Chú</h3>
+                    <button class="tab-btn active" onclick="openTab('dai-bi', 'Chú Đại Bi (84 Câu - Thiên Thủ Thiên Nhãn)', this)">
+                        <strong>Chú Đại Bi</strong>
+                        <small>Đầy đủ 84 câu · Hướng dẫn trì tụng</small>
+                    </button>
+                    <button class="tab-btn" onclick="openTab('lang-nghiem', 'Chú Lăng Nghiêm (Kệ Khai Kinh &amp; Tâm Chú)', this)">
+                        <strong>Chú Lăng Nghiêm</strong>
+                        <small>Kệ khai kinh, giới thiệu 5 đệ &amp; Tâm Chú</small>
+                    </button>
+                    <button class="tab-btn" onclick="openTab('sam-hoi', 'Văn Sám Hối Hàng Ngày', this)">
+                        <strong>Văn Sám Hối</strong>
+                        <small>Kệ sám hối &amp; văn phát nguyện</small>
+                    </button>
+                    <button class="tab-btn" onclick="openTab('hoi-huong', 'Văn Hồi Hướng Công Đức', this)">
+                        <strong>Văn Hồi Hướng</strong>
+                        <small>Đọc sau khi tụng kinh, niệm Phật</small>
+                    </button>
+                </aside>
+
+                <!-- Cột phải: Nội dung chi tiết + nút Đọc / In -->
+                <div class="scripture-main">
+                    <div class="scripture-toolbar">
+                        <h3 id="currentScriptureTitle">Chú Đại Bi (84 Câu - Thiên Thủ Thiên Nhãn)</h3>
+                        <div class="toolbar-actions">
+                            <button class="btn-action" id="btnRead" onclick="readCurrentText()">🔊 Đọc bài</button>
+                            <button class="btn-action stop" id="btnStop" onclick="stopReading()" style="display:none;">⏹ Dừng đọc</button>
+                            <button class="btn-action" onclick="adjustFontSize(-1)">A-</button>
+                            <button class="btn-action" onclick="adjustFontSize(1)">A+</button>
+                            <button class="btn-action" onclick="window.print()">🖨 In bài viết</button>
+                        </div>
+                    </div>
+
+                    <!-- TAB 1: CHÚ ĐẠI BI -->
+                    <div id="dai-bi" class="scripture-panel active">
+                        <div class="note-box">
+                            <strong>Hướng dẫn trì tụng:</strong> Rửa tay sạch sẽ, ngồi ngay ngắn, giữ tâm thanh tịnh. Chắp tay niệm: <em>“Nam mô Đại Bi Quán Thế Âm Bồ Tát” (3 lần)</em> rồi bắt đầu trì tụng 84 câu Chú Đại Bi.
+                        </div>
+                        <div class="mantra-grid-wide">
+                            <div>1. Nam mô hắc ra đát na đa ra dạ da</div>
+                            <div>2. Nam mô a rị da</div>
+                            <div>3. Bà lô yết đế thước bát ra da</div>
+                            <div>4. Bồ đề tát đỏa bà da</div>
+                            <div>5. Ma ha tát đỏa bà da</div>
+                            <div>6. Ma ha ca lô ni ca da</div>
+                            <div>7. Án</div>
+                            <div>8. Tát bàn ra phạt duệ</div>
+                            <div>9. Số đát na đát tỏa</div>
+                            <div>10. Nam mô tất kiết lật đỏa y mông a rị da</div>
+                            <div>11. Bà lô kiết đế thất Phật ra lăng đà bà</div>
+                            <div>12. Nam mô na ra cẩn trì</div>
+                            <div>13. Hê rị ma ha bàn đa sa mế</div>
+                            <div>14. Tát bà a tha đậu du bằng</div>
+                            <div>15. A thệ dựng</div>
+                            <div>16. Tát bà tát đa na ma bà già</div>
+                            <div>17. Ma phạt đạt đậu</div>
+                            <div>18. Đát điệt tha</div>
+                            <div>19. Án a bà lô hê</div>
+                            <div>20. Lô ca đế</div>
+                            <div>21. Ca ra đế</div>
+                            <div>22. Di hê rị</div>
+                            <div>23. Ma ha bồ đề tát đỏa</div>
+                            <div>24. Tát bà tát bà</div>
+                            <div>25. Ma ra ma ra</div>
+                            <div>26. Ma hê ma hê rị đà dựng</div>
+                            <div>27. Câu lô câu lô yết mông</div>
+                            <div>28. Độ lô độ lô phạt xà da đế</div>
+                            <div>29. Ma ha phạt xà da đế</div>
+                            <div>30. Đà ra đà ra</div>
+                            <div>31. Địa rị ni</div>
+                            <div>32. Thất Phật ra da</div>
+                            <div>33. Giá ra giá ra</div>
+                            <div>34. Mạ mạ phạt ma ra</div>
+                            <div>35. Mục đế lệ</div>
+                            <div>36. Y hê y hê</div>
+                            <div>37. Thất na thất na</div>
+                            <div>38. A ra sâm Phật ra xá lợi</div>
+                            <div>39. Phạt sa phạt sâm</div>
+                            <div>40. Phật ra xá da</div>
+                            <div>41. Hô lô hô lô ma ra</div>
+                            <div>42. Hô lô hô lô hê rị</div>
+                            <div>43. Ta ra ta ra</div>
+                            <div>44. Tất rị tất rị</div>
+                            <div>45. Tô rô tô rô</div>
+                            <div>46. Bồ đề dạ bồ đề dạ</div>
+                            <div>47. Bồ đà dạ bồ đà dạ</div>
+                            <div>48. Di đế rị dạ</div>
+                            <div>49. Na ra cẩn trì</div>
+                            <div>50. Địa rị sắc ni na</div>
+                            <div>51. Ba dạ ma na</div>
+                            <div>52. Ta bà ha</div>
+                            <div>53. Tất đà dạ</div>
+                            <div>54. Ta bà ha</div>
+                            <div>55. Ma ha tất đà dạ</div>
+                            <div>56. Ta bà ha</div>
+                            <div>57. Tất đà du nghệ</div>
+                            <div>58. Thất bàn ra dạ</div>
+                            <div>59. Ta bà ha</div>
+                            <div>60. Na ra cẩn trì</div>
+                            <div>61. Ta bà ha</div>
+                            <div>62. Ma ra na ra</div>
+                            <div>63. Ta bà ha</div>
+                            <div>64. Tất ra tăng a mục khư da</div>
+                            <div>65. Ta bà ha</div>
+                            <div>66. Ta bà ma ha a tất đà dạ</div>
+                            <div>67. Ta bà ha</div>
+                            <div>68. Giả kiết ra a tất đà dạ</div>
+                            <div>69. Ta bà ha</div>
+                            <div>70. Ba đà ma yết tất đà dạ</div>
+                            <div>71. Ta bà ha</div>
+                            <div>72. Na ra cẩn trì bàn đà ra dạ</div>
+                            <div>73. Ta bà ha</div>
+                            <div>74. Ma bà lợi thắng yết ra dạ</div>
+                            <div>75. Ta bà ha</div>
+                            <div>76. Nam mô hắc ra đát na đa ra dạ da</div>
+                            <div>77. Nam mô a rị da</div>
+                            <div>78. Bà lô yết đế</div>
+                            <div>79. Thước bàn ra dạ</div>
+                            <div>80. Ta bà ha</div>
+                            <div>81. Án tất điện đô</div>
+                            <div>82. Mạn đa ra</div>
+                            <div>83. Bạt đà dạ</div>
+                            <div>84. Ta bà ha.</div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: CHÚ LĂNG NGHIÊM -->
+                    <div id="lang-nghiem" class="scripture-panel">
+                        <div class="note-box">
+                            <strong>Giới thiệu:</strong> Thần chú Lăng Nghiêm được xưng tụng là “Vua của các thần chú”, gồm 5 hội (5 đệ). Bạn có thể tự dán thêm toàn văn 5 đệ vào phần mã nguồn HTML bên dưới nếu muốn đăng trọn bộ.
+                        </div>
+                        <div class="two-col-text">
+                            <div class="sub-box">
+                                <h4>Kệ Khai Kinh Lăng Nghiêm</h4>
+                                <p>
+                                    Diệu trạm tổng trì bất động tôn,<br>
+                                    Thủ Lăng Nghiêm vương thế hy hữu,<br>
+                                    Tiêu ngã ức kiếp điên đảo tưởng,<br>
+                                    Bất lịch tăng kỳ hoạch pháp thân.
+                                </p>
+                            </div>
+                            <div class="sub-box">
+                                <h4>Tâm Chú Lăng Nghiêm</h4>
+                                <p>
+                                    Án a na lệ, tỳ xá đề,<br>
+                                    Bệ ra bạt xà ra, đà rị,<br>
+                                    Bàn đà bàn đà nể,<br>
+                                    Bạt xà ra báng ni phấn,<br>
+                                    Hổ hồng đô lô ung phấn,<br>
+                                    Ta bà ha.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: VĂN SÁM HỐI -->
+                    <div id="sam-hoi" class="scripture-panel">
+                        <div class="note-box">
+                            <strong>Lời khuyên:</strong> Nên đọc chậm rãi mỗi tối trước khi nghỉ ngơi để buông xả phiền não, xét lại thân – khẩu – ý và nuôi dưỡng tâm thiện lành.
+                        </div>
+                        <div class="two-col-text">
+                            <div class="sub-box">
+                                <h4>Kệ Sám Hối</h4>
+                                <p>
+                                    Con xưa đã tạo bao ác nghiệp,<br>
+                                    Đều do vô thủy tham sân si,<br>
+                                    Từ thân, miệng, ý phát sinh ra,<br>
+                                    Hết thảy con nay xin sám hối.
+                                </p>
+                            </div>
+                            <div class="sub-box">
+                                <h4>Văn Phát Nguyện Sám Hối</h4>
+                                <p>
+                                    Đệ tử hôm nay đối trước Tam Bảo, chí thành đảnh lễ, tự xét lỗi mình trong nhiều đời kiếp cũng như hiện tại. Nay con nguyện giữ gìn thân khẩu ý thanh tịnh, siêng làm việc lành, sống bao dung từ bi và tinh tấn tu học chánh pháp.
+                                </p>
+                                <p><em>Nam mô Cầu Sám Hối Bồ Tát Ma Ha Tát (3 lần).</em></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: VĂN HỒI HƯỚNG -->
+                    <div id="hoi-huong" class="scripture-panel">
+                        <div class="note-box">
+                            <strong>Ý nghĩa:</strong> Đọc sau mỗi thời khóa tụng kinh, niệm Phật hoặc làm việc thiện để chia sẻ công đức lành đến tất cả chúng sanh.
+                        </div>
+                        <p style="text-align:center; font-size:1.15rem; padding: 18px 0;">
+                            Nguyện đem công đức này,<br>
+                            Hướng về khắp tất cả,<br>
+                            Đệ tử và chúng sanh,<br>
+                            Đều trọn thành Phật đạo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         4. TIỂU SỬ CHI TIẾT CÁC VỊ SƯ ĐẮC ĐẠO (LƯỚI 3 CỘT KHỔ NGANG)
+         ===================================================== -->
+    <section id="tieu-su" class="page-section">
+        <div class="container-wide">
+            <div class="section-heading">
+                <div>
+                    <h2>Tiểu Sử Chi Tiết Các Vị Sư Đắc Đạo</h2>
+                    <p>Trình bày đầy đủ hành trạng, giai đoạn tu tập, đạo phong và những lời dạy sâu sắc của từng bậc cao tăng để người học Phật suy ngẫm và noi theo.</p>
+                </div>
+            </div>
+
+            <div class="wide-cards-grid" id="mastersGrid">
+                <article class="card">
+                    <span class="badge">Cao Tăng Hiện Đại · Tịnh Độ</span>
+                    <h3>Lão Hòa Thượng Hải Hiền</h3>
+                    <div class="bio-detail">
+                        <p><strong>Thân thế &amp; xuất gia:</strong> Ngài sinh năm 1900 tại thôn Trang Hạ, huyện Nam Dương, tỉnh Hà Nam (Trung Quốc) trong một gia đình nông dân nghèo khó. Năm 20 tuổi, ngài phát tâm xuất gia theo học pháp môn Tịnh Độ, lấy danh hiệu Hải Hiền.</p>
+                        <p><strong>Hành trì &amp; đời sống:</strong> Suốt hơn 90 năm tu hành, ngài không đọc nhiều kinh điển phức tạp mà chỉ giữ trọn một câu Phật hiệu “Nam mô A Di Đà Phật”. Ngài sống đời vô cùng giản dị, tự tay cày cấy, làm ruộng nuôi thân và chia sẻ lương thực cho người nghèo, tuyệt đối không nhận tiền cúng dường của Phật tử.</p>
+                        <p><strong>Thị tịch:</strong> Ngài giữ giới tinh nghiêm, tâm luôn an nhiên, hòa ái với mọi người. Đến ngày 04/11/2013 (nhằm mùng 2 tháng 10 Quý Tỵ), ngài an nhiên thị tịch ở thọ 112 tuổi, để lại tấm gương sáng ngời về sự chuyên nhất và bình dị trong tu tập.</p>
+                    </div>
+                    <div class="card-highlights"><strong>Hạnh nguyện cốt lõi:</strong> Một câu Phật hiệu đi suốt cuộc đời; lao tác phục vụ, không màng danh lợi.</div>
+                    <div class="card-footer">
+                        <span>Chuyên mục: Gương Hạnh</span>
+                        <span>1900 – 2013</span>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <span class="badge">Bậc Tôn Sư · Từ Bi &amp; Trí Tuệ</span>
+                    <h3>Đức Đạt Lai Lạt Ma Thứ 14</h3>
+                    <div class="bio-detail">
+                        <p><strong>Thân thế &amp; đạo nghiệp:</strong> Ngài tên thật là Lhamo Thondup, sinh ngày 06/07/1935 tại vùng Taktser, Thanh Hải (Tây Tạng) trong một gia đình làm nông. Năm 2 tuổi, ngài được đoàn tìm kiếm xác nhận là hóa thân của vị Đạt Lai Lạt Ma thứ 13, đổi pháp danh là Tenzin Gyatso.</p>
+                        <p><strong>Tu học:</strong> Từ thuở thiếu thời, ngài được đào tạo sâu rộng về kinh điển Phật giáo Tây Tạng, triết học, logic học, y học cổ truyền và nghệ thuật, sau đó đỗ bằng Tiến sĩ Phật học Geshe Lharampa với kết quả xuất sắc.</p>
+                        <p><strong>Hoằng pháp &amp; phụng sự:</strong> Ngài đi khắp thế giới thuyết giảng về lòng từ bi, chánh niệm, sự bao dung tôn giáo và đối thoại giữa Phật học với khoa học hiện đại. Năm 1989, ngài được trao Giải Nobel Hòa bình vì những đóng góp không mệt mỏi cho hòa bình và bất bạo động.</p>
+                    </div>
+                    <div class="card-highlights"><strong>Lời dạy nổi bật:</strong> “Tôn giáo của tôi rất đơn giản. Đó là lòng tử tế.”</div>
+                    <div class="card-footer">
+                        <span>Chuyên mục: Tiểu Sử</span>
+                        <span>Sinh năm 1935</span>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <span class="badge">Tổ Sư Thiền Tông · Trùng Hưng Cổ Tự</span>
+                    <h3>Hòa Thượng Hư Vân</h3>
+                    <div class="bio-detail">
+                        <p><strong>Thân thế &amp; phát nguyện:</strong> Ngài sinh năm 1840 tại Tuyền Châu, Phúc Kiến (Trung Quốc), họ Tiêu. Từ nhỏ ngài đã có tâm hướng Phật, năm 19 tuổi xuất gia tại chùa Cổ Sơn, sau đó chuyên tâm hành trì đầu đà và thiền định.</p>
+                        <p><strong>Hành cước khổ hạnh:</strong> Ngài từng phát nguyện đi bộ chiêm bái khắp các danh lam thắng tích để cầu nguyện cho song thân và báo đáp tứ ân, trải qua nhiều thử thách khắc nghiệt về thời tiết, bệnh tật và đường sá hiểm trở nhưng đạo tâm vẫn vững như bàn thạch.</p>
+                        <p><strong>Trùng hưng đạo tràng:</strong> Ngài nối pháp cả 5 chi phái Thiền tông và dành tâm huyết trùng hưng nhiều ngôi cổ tự lớn như Nam Hoa, Vân Môn, Chân Như..., đào tạo nhiều bậc cao tăng kế thừa Phật sự, thọ 119 tuổi (viên tịch năm 1959).</p>
+                    </div>
+                    <div class="card-highlights"><strong>Hạnh nguyện cốt lõi:</strong> Giới luật trang nghiêm, kham nhẫn gian khổ, trùng hưng tòng lâm.</div>
+                    <div class="card-footer">
+                        <span>Chuyên mục: Tổ Sư</span>
+                        <span>1840 – 1959</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         5. TIN TỨC CHÙA ĐẠI BI (LƯỚI 3 CỘT KHỔ NGANG)
+         ===================================================== -->
+    <section id="tin-tuc" class="page-section">
+        <div class="container-wide">
+            <div class="section-heading">
+                <div>
+                    <h2>Tin Tức Chùa Đại Bi</h2>
+                    <p>Cập nhật thông báo khóa tu, lịch trì tụng Chú Đại Bi, hoạt động thiện nguyện và các bài viết mới nhất từ đạo tràng.</p>
+                </div>
+            </div>
+
+            <div class="wide-cards-grid" id="newsGrid">
+                <article class="card">
+                    <span class="badge">Thông Báo</span>
+                    <h3>Lịch Trì Tụng Chú Đại Bi Hàng Tuần</h3>
+                    <div class="bio-detail">
+                        <p>Kính mời quý Phật tử gần xa trở về đạo tràng Chùa Đại Bi tham dự thời khóa trì tụng Chú Đại Bi và ngồi thiền tĩnh tâm vào tối thứ Bảy hàng tuần lúc 19h00.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>Chùa Đại Bi</span>
+                        <span>18/12/2026</span>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <span class="badge">Thiện Nguyện</span>
+                    <h3>Chương Trình Trao Quà Cuối Năm</h3>
+                    <div class="bio-detail">
+                        <p>Đạo tràng dự kiến trao tặng 100 phần quà gồm gạo, nhu yếu phẩm và áo ấm đến các hộ gia đình khó khăn. Mọi đóng góp tùy hỷ đều được ghi nhận minh bạch.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>Chùa Đại Bi</span>
+                        <span>15/12/2026</span>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <span class="badge">Khóa Tu</span>
+                    <h3>Khóa Tu Một Ngày An Lạc</h3>
+                    <div class="bio-detail">
+                        <p>Một ngày tạm gác lại bộn bề cuộc sống để tập sống chánh niệm, nghe pháp thoại, dùng cơm trong im lặng và chia sẻ yêu thương cùng đại chúng.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>Chùa Đại Bi</span>
+                        <span>10/12/2026</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         MODAL ĐĂNG BÀI MỚI (THỬ NGHIỆM TRỰC TIẾP TRÊN TRANG)
+         ===================================================== -->
+    <div class="modal-overlay" id="postModal">
+        <div class="modal-box">
+            <h3>Đăng Bài Viết Mới (Thử Nghiệm)</h3>
+            <div class="form-group">
+                <label>Chọn chuyên mục</label>
+                <select id="postCategory">
+                    <option value="newsGrid">Tin tức Chùa Đại Bi</option>
+                    <option value="mastersGrid">Tiểu sử các vị sư đắc đạo</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Tiêu đề bài viết</label>
+                <input type="text" id="postTitle" placeholder="Nhập tiêu đề bài viết...">
+            </div>
+            <div class="form-group">
+                <label>Nội dung chi tiết</label>
+                <textarea id="postContent" rows="5" placeholder="Nhập nội dung chia sẻ..."></textarea>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-action" style="background:#EEE;border-color:#CCC;" onclick="closeModal()">Hủy</button>
+                <button class="btn-gold" onclick="submitPost()">Đăng lên ngay</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container-wide">
+            <p><strong>Góc Chia Sẻ Phật Pháp &amp; Tin Tức Chùa Đại Bi</strong></p>
+            <p>Nam Mô Bổn Sư Thích Ca Mâu Ni Phật · Nguyện đem công đức này hướng về khắp tất cả.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Chuyển bài kinh / chú ở cột bên trái
+        function openTab(tabId, titleText, btnEl) {
+            stopReading();
+            document.querySelectorAll('.scripture-panel').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            document.getElementById('currentScriptureTitle').innerHTML = titleText;
+            btnEl.classList.add('active');
+        }
+
+        // Tách ID video YouTube từ mọi dạng link hoặc mã ID 11 ký tự
+        function extractYouTubeId(input) {
+            if (!input) return '';
+            const trimmed = input.trim();
+            if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+            try {
+                if (trimmed.includes('youtu.be/')) {
+                    return trimmed.split('youtu.be/')[1].split(/[?&/]/)[0];
+                }
+                if (trimmed.includes('/embed/')) {
+                    return trimmed.split('/embed/')[1].split(/[?&/]/)[0];
+                }
+                const urlObj = new URL(trimmed);
+                const v = urlObj.searchParams.get('v');
+                if (v) return v;
+            } catch (e) {}
+            return trimmed;
+        }
+
+        // Đổi video YouTube + cập nhật luôn nút Mở trên YouTube
+        function changeVideo(el, urlOrId, title, desc) {
+            const vid = extractYouTubeId(urlOrId);
+            document.querySelectorAll('.playlist-item').forEach(item => item.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById('mainVideo').src = 'https://www.youtube-nocookie.com/embed/' + vid;
+            document.getElementById('ytDirectLink').href = 'https://youtu.be/' + vid;
+            document.getElementById('videoTitle').innerText = title;
+            document.getElementById('videoDesc').innerText = desc;
+        }
+
+        // Tăng giảm cỡ chữ bài kinh cho dễ đọc
+        let currentFontSize = 1.08;
+        function adjustFontSize(delta) {
+            currentFontSize = Math.min(1.6, Math.max(0.9, currentFontSize + delta * 0.08));
+            document.querySelectorAll('.scripture-panel').forEach(el => {
+                el.style.fontSize = currentFontSize + 'rem';
+            });
+        }
+
+        // Nút Đọc bài tự động (Tiếng Việt)
+        let synth = window.speechSynthesis;
+        function readCurrentText() {
+            if (!('speechSynthesis' in window)) {
+                alert('Trình duyệt của bạn chưa hỗ trợ chức năng đọc tự động.');
+                return;
+            }
+            stopReading();
+            const activePanel = document.querySelector('.scripture-panel.active');
+            if (!activePanel) return;
+            const utterance = new SpeechSynthesisUtterance(activePanel.innerText);
+            utterance.lang = 'vi-VN';
+            utterance.rate = 0.9;
+            utterance.onend = () => {
+                document.getElementById('btnRead').style.display = 'inline-flex';
+                document.getElementById('btnStop').style.display = 'none';
+            };
+            synth.speak(utterance);
+            document.getElementById('btnRead').style.display = 'none';
+            document.getElementById('btnStop').style.display = 'inline-flex';
+        }
+
+        function stopReading() {
+            if (synth && synth.speaking) synth.cancel();
+            document.getElementById('btnRead').style.display = 'inline-flex';
+            document.getElementById('btnStop').style.display = 'none';
+        }
+
+        // Modal đăng bài thử nghiệm
+        function openModal() {
+            document.getElementById('postModal').classList.add('open');
+        }
+        function closeModal() {
+            document.getElementById('postModal').classList.remove('open');
+        }
+        function submitPost() {
+            const targetId = document.getElementById('postCategory').value;
+            const title = document.getElementById('postTitle').value.trim();
+            const content = document.getElementById('postContent').value.trim();
+            if (!title || !content) {
+                alert('Vui lòng nhập đầy đủ tiêu đề và nội dung.');
+                return;
+            }
+            const grid = document.getElementById(targetId);
+            const badgeText = targetId === 'newsGrid' ? 'Bài Mới Đăng' : 'Gương Hạnh Mới';
+            const today = new Date().toLocaleDateString('vi-VN');
+            const card = document.createElement('article');
+            card.className = 'card';
+            card.innerHTML = `
+                <span class="badge">${badgeText}</span>
+                <h3>${title}</h3>
+                <div class="bio-detail"><p>${content.replace(/
+/g, '</p><p>')}</p></div>
+                <div class="card-footer">
+                    <span>Chùa Đại Bi</span>
+                    <span>${today}</span>
+                </div>
+            `;
+            grid.prepend(card);
+            document.getElementById('postTitle').value = '';
+            document.getElementById('postContent').value = '';
+            closeModal();
+            document.getElementById(targetId).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    </script>
+</body>
+</html>
